@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>나만의 여행 검색</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+    input, button { margin: 5px; padding: 10px; }
+    #result { text-align: left; margin-top: 20px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>✈️ 여행 검색 프로토타입</h1>
+  <input type="text" id="from" placeholder="출발지 (예: ICN)">
+  <input type="text" id="to" placeholder="도착지 (예: LHR)">
+  <input type="date" id="date">
+  <button onclick="searchFlights()">항공권 검색</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function searchFlights() {
+      const from = document.getElementById('from').value;
+      const to = document.getElementById('to').value;
+      const date = document.getElementById('date').value;
+
+      const url = `https://skyscanner-skyscanner-flight-search-v1.p.rapidapi.com/apiservices/browseroutes/v1.0/KR/KRW/ko-KR/${from}/${to}/${date}`;
+
+      const options = {
+        method: 'GET',
+        headers: {
+          'X-RapidAPI-Key': '여기에_본인_API_KEY', // RapidAPI 키 입력
+          'X-RapidAPI-Host': 'skyscanner-skyscanner-flight-search-v1.p.rapidapi.com'
+        }
+      };
+
+      try {
+        const response = await fetch(url, options);
+        const data = await response.json();
+        document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        document.getElementById('result').textContent = "에러 발생: " + error;
+      }
+    }
+  </script>
+</body>
+</html>
